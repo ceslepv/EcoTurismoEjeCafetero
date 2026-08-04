@@ -39,7 +39,7 @@
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="group flex flex-col items-center gap-4 p-8 bg-white/70 rounded-[1.5rem] border border-espresso/5 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
+          class="group flex flex-col items-center gap-4 p-8 bg-white/70 rounded-[1.5rem] border border-espresso/15 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
           use:reveal={{ delay: 200 + i * 100 }}
           aria-label={`${link.label}: ${link.description}`}
         >

@@ -35,7 +35,7 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {#each agroCultureFeatures as feature, i}
         <div
-          class="group bg-parchment rounded-[1.5rem] p-8 border border-espresso/5 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
+          class="group bg-parchment rounded-[1.5rem] p-8 border border-espresso/15 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
           use:reveal={{ delay: 100 + i * 100 }}
         >
           <div
