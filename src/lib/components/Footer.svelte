@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { photos } from '../data/images';
+
   const currentYear = new Date().getFullYear();
 
   const discoverLinks = [
@@ -76,6 +78,21 @@
           {/each}
         </ul>
       </div>
+    </div>
+
+    <!-- Photo credits -->
+    <div class="mt-16 pt-8 border-t border-white/10">
+      <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-white mb-4">Fotografías</h4>
+      <p class="text-white/50 text-xs leading-relaxed max-w-4xl">
+        Fotografías de
+        {#each Object.entries(photos) as [label, photo], i}
+          <a href={photo.href} target="_blank" rel="noopener noreferrer" class="text-white/70 underline underline-offset-2 hover:text-white transition-colors">
+            {photo.credit}
+          </a>
+          ({photo.license}){i < Object.keys(photos).length - 1 ? ' · ' : ''}
+        {/each}
+        vía Wikimedia Commons.
+      </p>
     </div>
 
     <!-- Bottom Bar -->

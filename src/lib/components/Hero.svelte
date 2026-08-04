@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { photos } from '../data/images';
 
   let mounted = $state(false);
   let reduceMotion = $state(false);
@@ -47,7 +48,7 @@
   <!-- Background -->
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
-      src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1920&h=1080&fit=crop"
+      src={photos.hero.src}
       alt=""
       class="absolute inset-0 w-full h-full object-cover scale-110 motion-reduce:scale-100 will-change-transform"
       style="transform: translate3d(0, {offset * 0.2}px, 0)"
@@ -56,6 +57,9 @@
     />
     <div class="absolute inset-0 bg-gradient-to-b from-forest-dark/85 via-forest/55 to-forest-dark/95"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-transparent to-forest-dark/40"></div>
+    <p class="absolute bottom-6 left-6 z-10 text-white/50 text-[11px]">
+      Guática desde la vía Anserma–Riosucio · Foto: {photos.hero.credit} ({photos.hero.license})
+    </p>
   </div>
 
   <!-- Content -->
