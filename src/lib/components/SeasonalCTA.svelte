@@ -5,7 +5,7 @@
 
 <section id="booking" class="bg-cream py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="relative bg-gradient-to-br from-terra-dark via-terra to-terra-light rounded-[2.5rem] p-10 md:p-14 lg:p-20 shadow-2xl shadow-terra-dark/40 overflow-hidden" use:reveal>
+    <div class="relative bg-gradient-to-br from-terra-dark via-terra to-terra-light rounded-[2.5rem] p-10 md:p-14 lg:p-20 shadow-2xl shadow-terra-dark/40 overflow-hidden" use:reveal={{ scale: 0.94, y: 24 }}>
       <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
         <div class="space-y-6 max-w-xl">

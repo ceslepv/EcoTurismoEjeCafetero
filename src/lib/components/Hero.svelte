@@ -1,10 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { photos } from '../data/images';
+  import { gsap } from '../gsap';
 
-  let mounted = $state(false);
   let reduceMotion = $state(false);
-  let offset = $state(0);
+
+  let sectionEl = $state<HTMLElement>();
+  let bgImg = $state<HTMLImageElement>();
+  let badgeEl = $state<HTMLDivElement>();
+  let titleEl = $state<HTMLHeadingElement>();
+  let subtitleEl = $state<HTMLParagraphElement>();
+  let chipsEl = $state<HTMLDivElement>();
+  let ctasEl = $state<HTMLDivElement>();
+  let scrollEl = $state<HTMLButtonElement>();
 
   const audiences = [
     { label: 'Familias', icon: 'M12 4l-7 3.5v9L12 20l7-3.5v-9L12 4zm0 2.2l4.5 2.25v5.1L12 15.8l-4.5-2.25v-5.1L12 6.2z' },
@@ -16,26 +24,56 @@
   ];
 
   onMount(() => {
-    mounted = true;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     reduceMotion = mq.matches;
     const onPrefChange = () => (reduceMotion = mq.matches);
     mq.addEventListener('change', onPrefChange);
 
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        offset = reduceMotion ? 0 : window.scrollY;
-        ticking = false;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (reduceMotion) return () => mq.removeEventListener('change', onPrefChange);
+
+    const timeline = gsap.timeline({ delay: 0.15 });
+    timeline
+      .fromTo(badgeEl!, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 })
+      .fromTo(
+        titleEl!,
+        { autoAlpha: 0, y: 44, rotateX: 24, transformPerspective: 600 },
+        { autoAlpha: 1, y: 0, rotateX: 0, duration: 1 }
+      )
+      .fromTo(subtitleEl!, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, '-=0.6')
+      .fromTo(
+        Array.from(chipsEl!.children),
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06 },
+        '-=0.5'
+      )
+      .fromTo(
+        Array.from(ctasEl!.children),
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1 },
+        '-=0.5'
+      )
+      .fromTo(scrollEl!, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, '-=0.2');
+
+    const parallaxTween = gsap.fromTo(
+      bgImg!,
+      { yPercent: -4 },
+      {
+        yPercent: 4,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionEl!,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
 
     return () => {
       mq.removeEventListener('change', onPrefChange);
-      window.removeEventListener('scroll', onScroll);
+      timeline.kill();
+      parallaxTween.scrollTrigger?.kill();
+      parallaxTween.kill();
     };
   });
 
@@ -44,14 +82,19 @@
   }
 </script>
 
-<section id="inicio" aria-labelledby="hero-title" class="relative min-h-svh flex items-center justify-center overflow-hidden bg-espresso">
+<section
+  bind:this={sectionEl}
+  id="inicio"
+  aria-labelledby="hero-title"
+  class="relative min-h-svh flex items-center justify-center overflow-hidden bg-espresso"
+>
   <!-- Background -->
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
+      bind:this={bgImg}
       src={photos.hero.src}
       alt=""
-      class="absolute inset-0 w-full h-full object-cover scale-110 motion-reduce:scale-100 will-change-transform"
-      style="transform: translate3d(0, {offset * 0.2}px, 0)"
+      class="absolute inset-0 w-full h-full object-cover scale-110 will-change-transform"
       loading="eager"
       fetchpriority="high"
       decoding="async"
@@ -68,7 +111,8 @@
   <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-28 pb-24">
     <!-- Eyebrow badge -->
     <div
-      class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-white text-xs sm:text-sm font-medium tracking-wide mb-8 motion-safe:animate-fade-in-up"
+      bind:this={badgeEl}
+      class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-white text-xs sm:text-sm font-medium tracking-wide mb-8"
     >
       <span class="w-6 h-6 rounded-full bg-gold/90 flex items-center justify-center">
         <svg class="w-3.5 h-3.5 text-espresso" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -80,19 +124,16 @@
 
     <!-- Title -->
     <h1
+      bind:this={titleEl}
       id="hero-title"
-      class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[88px] text-white leading-[1.03] mb-7 tracking-tight motion-safe:animate-fade-in-up"
-      style="animation-delay: 0.1s"
+      class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[88px] text-white leading-[1.03] mb-7 tracking-tight"
     >
       La tierra respira café<br />
       <span class="text-white italic font-light">y acoge a todas las personas</span>
     </h1>
 
     <!-- Subtitle -->
-    <p
-      class="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed motion-safe:animate-fade-in-up"
-      style="animation-delay: 0.2s"
-    >
+    <p bind:this={subtitleEl} class="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
       Guática y sus veredas te reciben entre cafetales, trapiches y bosques de niebla.
       Experiencias de turismo regenerativo pensadas para familias, parejas, viajeros
       solos y adultos mayores, en el occidente de Risaralda.
@@ -100,8 +141,8 @@
 
     <!-- Audience chips -->
     <div
-      class="flex flex-wrap justify-center gap-2.5 mb-10 motion-safe:animate-fade-in-up"
-      style="animation-delay: 0.3s"
+      bind:this={chipsEl}
+      class="flex flex-wrap justify-center gap-2.5 mb-10"
       role="list"
       aria-label="Pensado para"
     >
@@ -119,10 +160,7 @@
     </div>
 
     <!-- CTAs -->
-    <div
-      class="flex flex-col sm:flex-row items-center justify-center gap-4 motion-safe:animate-fade-in-up"
-      style="animation-delay: 0.4s"
-    >
+    <div bind:this={ctasEl} class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <button
         onclick={() => scrollTo('#experiences')}
         class="inline-flex items-center gap-2 px-8 py-4 bg-gold text-espresso text-base font-bold rounded-full hover:bg-gold-light transition-all duration-300 hover:shadow-2xl hover:shadow-gold/40 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-gold/50 focus-visible:outline-none cursor-pointer w-full sm:w-auto justify-center"
@@ -143,9 +181,9 @@
 
   <!-- Scroll Indicator -->
   <button
+    bind:this={scrollEl}
     onclick={() => scrollTo('#experiences')}
-    class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer group motion-safe:animate-fade-in-up"
-    style="animation-delay: 0.6s"
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer group"
     aria-label="Desplazarse a las experiencias"
   >
     <span class="text-xs font-medium tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">

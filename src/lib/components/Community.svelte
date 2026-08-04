@@ -33,14 +33,13 @@
       Caficultores, paneleros y guías locales abren sus fincas y veredas para que
       conozcas el campo de verdad. Elige cómo quieres acompañarnos.
     </p>
-    <div class="grid sm:grid-cols-3 gap-5" use:reveal={{ delay: 150 }}>
-      {#each socialLinks as link, i}
+    <div class="grid sm:grid-cols-3 gap-5" use:reveal={{ stagger: 0.1 }}>
+      {#each socialLinks as link}
         <a
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
           class="group flex flex-col items-center gap-4 p-8 bg-white/70 rounded-[1.5rem] border border-espresso/15 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
-          use:reveal={{ delay: 200 + i * 100 }}
           aria-label={`${link.label}: ${link.description}`}
         >
           <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center group-hover:bg-gold/25 transition-colors">

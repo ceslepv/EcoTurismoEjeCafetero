@@ -1,6 +1,14 @@
 <script lang="ts">
   import { impactStats } from '../data/content';
-  import { reveal } from '../actions';
+  import { reveal, counter } from '../actions';
+
+  function statNumber(value: string) {
+    return Number(value.replace(/\D/g, ''));
+  }
+
+  function statSeparator(value: string) {
+    return value.match(/\d{1,3}(\D)\d{3}/)?.[1] ?? ',';
+  }
 
   const iconPaths: Record<string, string> = {
     trees: 'M12 2L8 8h3v4H8l4 6 4-6h-3V8h3L12 2zM5 20h14',
@@ -26,18 +34,19 @@
       </p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-      {#each impactStats as stat, i}
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8" use:reveal={{ stagger: 0.12 }}>
+      {#each impactStats as stat}
         <div
           class="bg-white/5 backdrop-blur-sm border border-white/20 rounded-[1.5rem] p-10 lg:p-12 hover:bg-white/10 hover:-translate-y-1 transition-all duration-500 group cursor-default"
-          use:reveal={{ delay: 150 + i * 100 }}
         >
           <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/15 flex items-center justify-center group-hover:bg-gold/25 transition-colors">
             <svg class="w-8 h-8 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[stat.icon]} />
             </svg>
           </div>
-          <div class="font-serif text-5xl lg:text-6xl text-gold-light mb-3 tracking-tight">{stat.value}</div>
+          <div class="font-serif text-5xl lg:text-6xl text-gold-light mb-3 tracking-tight">
+            <span use:counter={{ to: statNumber(stat.value), separator: statSeparator(stat.value) }}>{stat.value}</span>
+          </div>
           <div class="text-white/80 text-sm font-medium tracking-wide uppercase">{stat.label}</div>
           {#if stat.verified}
             <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-light text-[11px] font-semibold">

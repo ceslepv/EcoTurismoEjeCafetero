@@ -28,12 +28,11 @@
       </a>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-      {#each destinations as dest, i}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" use:reveal={{ stagger: 0.12 }}>
+      {#each destinations as dest}
         <a
           href="#booking"
           class="group relative rounded-[2rem] overflow-hidden aspect-[3/4] block shadow-lg shadow-espresso/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-espresso/30 border border-espresso/15"
-          use:reveal={{ delay: 100 + i * 120 }}
           aria-label={`Planificar visita a ${dest.name}`}
         >
           <img

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { photos } from '../data/images';
+  import { reveal } from '../actions';
 
   const currentYear = new Date().getFullYear();
 
@@ -21,7 +22,7 @@
 
 <footer class="bg-espresso text-white/75">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8" use:reveal={{ stagger: 0.08 }}>
       <!-- Brand -->
       <div class="lg:col-span-2 space-y-5">
         <h3 class="font-serif text-2xl text-white">Guática, Risaralda</h3>
