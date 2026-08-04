@@ -13,7 +13,7 @@
       alt="Valle de Cocora, Eje Cafetero"
       class="w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-forest-dark/40 via-forest/20 to-forest-dark/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-mist/25 via-forest/15 to-forest-dark/60"></div>
   </div>
 
   <!-- Content -->
