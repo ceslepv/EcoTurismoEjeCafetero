@@ -48,7 +48,7 @@
           href="#booking"
           class="inline-flex items-center px-6 py-2.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-light transition-all duration-300 hover:shadow-lg hover:shadow-forest/20"
         >
-          Plan Your Visit
+          Reserva
         </a>
       </div>
 
@@ -82,7 +82,7 @@
           onclick={() => (mobileOpen = false)}
           class="block w-full text-center px-6 py-3 bg-forest text-white text-sm font-semibold rounded-full mt-4"
         >
-          Plan Your Visit
+          Reserva
         </a>
       </div>
     </div>

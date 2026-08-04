@@ -1,10 +1,10 @@
-import type { Destination, BiodiversityFeature, CultureFeature, ImpactStat, NavItem } from '../types';
+import type { Destination, BiodiversityFeature, CultureFeature, ImpactStat, NavItem, SeasonalEvent } from '../types';
 
 export const navItems: NavItem[] = [
-  { label: 'Experiences', href: '#experiences' },
-  { label: 'Biodiversity', href: '#biodiversity' },
-  { label: 'Sustainability', href: '#impact' },
-  { label: 'Booking', href: '#booking' },
+  { label: 'Experiencias', href: '#experiences' },
+  { label: 'Biodiversidad', href: '#biodiversity' },
+  { label: 'Sostenibilidad', href: '#impact' },
+  { label: 'Reservas', href: '#booking' },
 ];
 
 export const destinations: Destination[] = [
@@ -66,3 +66,11 @@ export const impactStats: ImpactStat[] = [
     icon: 'co2',
   },
 ];
+
+export const seasonalEvent: SeasonalEvent = {
+  tag: 'Próxima Temporada',
+  title: 'Semana de Cosecha: Reserva tu lugar',
+  description:
+    'Vive el momento más sagrado del año. Únete a nosotros en la recolección artesanal y conoce el corazón de nuestra cultura.',
+  cta: 'Reserva tu experiencia',
+};
