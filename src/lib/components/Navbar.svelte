@@ -72,8 +72,8 @@
     <div class="flex items-center justify-between h-18 lg:h-20">
       <!-- Logo -->
       <a href="#inicio" onclick={() => scrollTo('#inicio')} class="flex flex-col leading-tight cursor-pointer rounded-md">
-        <span class="font-serif text-2xl lg:text-[28px] text-espresso tracking-tight">Guática</span>
-        <span class="text-[11px] font-medium tracking-[0.18em] uppercase text-terra">Risaralda · PCC</span>
+        <span class="font-serif text-2xl lg:text-[28px] tracking-tight {scrolled ? 'text-espresso' : 'text-white'}">Guática</span>
+        <span class="text-[11px] font-medium tracking-[0.18em] uppercase {scrolled ? 'text-terra' : 'text-gold-light'}">Risaralda · PCC</span>
       </a>
 
       <!-- Desktop Nav -->
@@ -83,14 +83,14 @@
             onclick={() => scrollTo(item.href)}
             aria-current={activeSection === item.href ? 'true' : undefined}
             class="relative text-sm font-medium tracking-wide transition-colors duration-300 group cursor-pointer rounded-md {activeSection === item.href
-              ? 'text-forest font-semibold'
-              : 'text-charcoal/70 hover:text-forest'}"
+              ? (scrolled ? 'text-forest font-semibold' : 'text-white font-semibold')
+              : (scrolled ? 'text-charcoal/70 hover:text-forest' : 'text-white/85 hover:text-white')}"
           >
             {item.label}
             <span
-              class="absolute -bottom-1 left-0 h-0.5 bg-terra transition-all duration-300 {activeSection === item.href
-                ? 'w-full'
-                : 'w-0 group-hover:w-full'}"
+              class="absolute -bottom-1 left-0 h-0.5 transition-all duration-300 {activeSection === item.href
+                ? 'w-full bg-gold'
+                : 'w-0 group-hover:w-full bg-gold'}"
             ></span>
           </button>
         {/each}
@@ -101,7 +101,7 @@
         <a
           href="#booking"
           onclick={() => scrollTo('#booking')}
-          class="inline-flex items-center px-6 py-2.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-light transition-all duration-300 hover:shadow-lg hover:shadow-forest/20"
+          class="inline-flex items-center px-6 py-2.5 bg-gold text-espresso text-sm font-bold rounded-full hover:bg-gold-light transition-all duration-300 hover:shadow-lg hover:shadow-gold/30"
         >
           Reserva
         </a>
@@ -116,9 +116,9 @@
         aria-expanded={mobileOpen}
         aria-controls="mobile-menu"
       >
-        <span class="block w-6 h-0.5 bg-espresso transition-all duration-300 {mobileOpen ? 'rotate-45 translate-y-2' : ''}"></span>
-        <span class="block w-6 h-0.5 bg-espresso transition-all duration-300 {mobileOpen ? 'opacity-0' : ''}"></span>
-        <span class="block w-6 h-0.5 bg-espresso transition-all duration-300 {mobileOpen ? '-rotate-45 -translate-y-2' : ''}"></span>
+        <span class="block w-6 h-0.5 transition-all duration-300 {mobileOpen ? 'rotate-45 translate-y-2' : ''} {scrolled ? 'bg-espresso' : 'bg-white'}"></span>
+        <span class="block w-6 h-0.5 transition-all duration-300 {mobileOpen ? 'opacity-0' : ''} {scrolled ? 'bg-espresso' : 'bg-white'}"></span>
+        <span class="block w-6 h-0.5 transition-all duration-300 {mobileOpen ? '-rotate-45 -translate-y-2' : ''} {scrolled ? 'bg-espresso' : 'bg-white'}"></span>
       </button>
     </div>
   </div>
