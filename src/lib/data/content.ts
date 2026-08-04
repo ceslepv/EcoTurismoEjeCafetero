@@ -46,6 +46,8 @@ export const destinations: Destination[] = [
       'Tradición étnica viva: las tribus Guaqueramaes, Tapascos e Irras dieron nombre a estas montañas, hoy reconocidas por sus cafés de especialidad.',
     image: 'https://images.unsplash.com/photo-1588413949674-6c6e54ab6ea0?w=600&h=400&fit=crop',
     highlights: ['Cafés de especialidad', 'Fiestas de la aloja', 'Miradores', 'Cultura ancestral'],
+    // TODO: verificar coordenadas con fuente oficial
+    coordenadas: { lat: 5.34, lng: -75.73 },
   },
   {
     id: 'belen-de-umbria',
@@ -55,6 +57,8 @@ export const destinations: Destination[] = [
       'Ejemplo de mestizaje cultural y una de las mayores fronteras agrícolas de Risaralda, entre cafetales, trapiches y veredas ganaderas.',
     image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop',
     highlights: ['Frontera agrícola', 'Trapiches paneleros', 'Arquitectura de bahareque', 'Café de montaña'],
+    // TODO: verificar coordenadas con fuente oficial
+    coordenadas: { lat: 5.201, lng: -75.869 },
   },
   {
     id: 'mistrato',
@@ -64,6 +68,8 @@ export const destinations: Destination[] = [
       'Puerta de entrada a los resguardos indígenas Embera Chamí del occidente de Risaralda. Visítalo con respeto por su cultura y territorio.',
     image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
     highlights: ['Resguardos Embera Chamí', 'Río Mistrató', 'Bosques nativos', 'Turismo comunitario'],
+    // TODO: verificar coordenadas con fuente oficial
+    coordenadas: { lat: 5.296, lng: -75.884 },
   },
   {
     id: 'apia',
@@ -73,6 +79,8 @@ export const destinations: Destination[] = [
       'Fundada en 1883 por colonos llegados de Marmato, es reconocida por su café de especialidad, sus casonas de bahareque y su cocina tradicional.',
     image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop',
     highlights: ['Café de especialidad', 'Casonas de bahareque', 'Gallina enterrada', 'Vinos artesanales'],
+    // TODO: verificar coordenadas con fuente oficial
+    coordenadas: { lat: 5.106, lng: -75.943 },
   },
 ];
 

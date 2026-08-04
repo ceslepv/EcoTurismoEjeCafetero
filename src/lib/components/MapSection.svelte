@@ -1,5 +1,20 @@
 <script lang="ts">
+  import { destinations } from '../data/content';
   import { reveal } from '../actions';
+  import { onMount, onDestroy } from 'svelte';
+  import type { Map as LeafletMap } from 'leaflet';
+
+  let mapEl: HTMLDivElement;
+  let map: LeafletMap | null = null;
+  let mapReady = $state(false);
+
+  // Cabeceras departamentales para dar contexto al Eje Cafetero.
+  // TODO: verificar coordenadas con fuente oficial.
+  const anchors = [
+    { name: 'Pereira', region: 'Risaralda', lat: 4.813, lng: -75.696 },
+    { name: 'Manizales', region: 'Caldas', lat: 5.07, lng: -75.514 },
+    { name: 'Armenia', region: 'Quindío', lat: 4.534, lng: -75.681 },
+  ];
 
   const pccMunicipalities = [
     'Apía',
@@ -16,21 +31,81 @@
   ];
 
   // TODO: verificar con el PCC que la lista y la delimitación sigan vigentes.
+
+  onMount(async () => {
+    const L = await import('leaflet');
+    await import('leaflet/dist/leaflet.css');
+
+    map = L.map(mapEl, { scrollWheelZoom: false }).setView([5.0, -75.62], 8);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    // Puntos de destino (municipios) con marcador estilizado
+    for (const dest of destinations) {
+      if (!dest.coordenadas) continue;
+      const main = dest.id === 'guatica';
+      const icon = L.divIcon({
+        className: 'map-pin-wrap',
+        html: `
+          <div class="map-pin ${main ? 'map-pin--main' : ''}">
+            <span class="map-pin__label">${dest.name}</span>
+          </div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      L.marker([dest.coordenadas.lat, dest.coordenadas.lng], { icon })
+        .addTo(map)
+        .bindPopup(`<strong>${dest.name}</strong><br/>${dest.description}`);
+    }
+
+    // Cabeceras departamentales como puntos
+    for (const anchor of anchors) {
+      L.circleMarker([anchor.lat, anchor.lng], {
+        radius: 7,
+        color: '#5A6B33',
+        weight: 2,
+        fillColor: '#EDF1E6',
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindPopup(`<strong>${anchor.name}</strong> · ${anchor.region}`);
+    }
+
+    map.on('click', () => {
+      map?.scrollWheelZoom.enable();
+    });
+
+    mapReady = true;
+  });
+
+  onDestroy(() => {
+    map?.remove();
+    map = null;
+  });
 </script>
 
 <section id="mapa" class="bg-sage py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
       <!-- Text -->
-      <div class="space-y-6" use:reveal>
+      <div class="space-y-6 self-center" use:reveal>
         <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Contexto geográfico</p>
         <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
-          En el corazón del Paisaje Cultural Cafetero
+          El Eje Cafetero, en un vistazo
         </h2>
         <p class="text-stone text-lg leading-relaxed">
-          Guática hace parte del <strong class="text-charcoal font-semibold">Paisaje Cultural Cafetero (PCC)</strong>,
+          Guática se encuentra en el occidente de <strong class="text-charcoal font-semibold">Risaralda</strong>,
+          una de las regiones del <strong class="text-charcoal font-semibold">Paisaje Cultural Cafetero</strong>,
           declarado <strong class="text-charcoal font-semibold">Patrimonio de la Humanidad por la UNESCO en 2011</strong>.
           El área principal del PCC en Risaralda abarca 32.537 hectáreas y 108 veredas cafeteras.
+        </p>
+        <p class="text-stone text-base leading-relaxed">
+          Los marcadores muestran los municipios de la zona y las cabeceras departamentales
+          (Pereira, Manizales y Armenia). Haz clic en un punto para ver su detalle.
         </p>
         <div>
           <h3 class="text-sm font-bold tracking-[0.2em] uppercase text-charcoal mb-4">
@@ -48,17 +123,72 @@
 
       <!-- Map -->
       <div
-        class="rounded-3xl overflow-hidden shadow-xl shadow-forest/10 border border-sage-dark aspect-[4/3] lg:aspect-[4/3]"
+        class="rounded-3xl overflow-hidden shadow-xl shadow-forest/10 border border-sage-dark relative"
         use:reveal={{ delay: 150 }}
       >
-        <iframe
-          title="Mapa de Guática, Risaralda y municipios vecinos del Paisaje Cultural Cafetero"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-75.93%2C5.22%2C-75.62%2C5.44&layer=mapnik&marker=5.3164%2C-75.7983"
-          class="w-full h-full"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div bind:this={mapEl} class="h-96 lg:h-full lg:min-h-[520px] w-full" role="application" aria-label="Mapa interactivo del Eje Cafetero"></div>
+        {#if !mapReady}
+          <div class="absolute inset-0 flex items-center justify-center bg-sage">
+            <span class="text-stone text-sm animate-pulse">Cargando mapa…</span>
+          </div>
+        {/if}
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  :global(.map-pin-wrap) {
+    background: transparent;
+    border: none;
+  }
+
+  :global(.map-pin) {
+    position: relative;
+    transform: translate(-50%, -100%);
+    width: 22px;
+    height: 22px;
+    background: var(--color-cherry, #a63a2b);
+    border: 2.5px solid #fff;
+    border-radius: 9999px 9999px 9999px 9999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  :global(.map-pin--main) {
+    background: var(--color-terra, #96613a);
+    width: 26px;
+    height: 26px;
+  }
+
+  :global(.map-pin__label) {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-forest-dark, #12281b);
+    background: #fff;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  :global(.map-pin:hover .map-pin__label) {
+    opacity: 1;
+  }
+
+  :global(.leaflet-popup-content) {
+    font-family: var(--font-sans, Inter, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+</style>
