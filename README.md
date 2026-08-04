@@ -1,47 +1,102 @@
-# Svelte + TS + Vite
+# EcoTurismo Eje Cafetero
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+Sitio web de turismo regenerativo para **Guática, Risaralda**, en el corazón del
+Paisaje Cultural Cafetero (PCC), declarado Patrimonio de la Humanidad por la UNESCO
+en 2011. Promueve experiencias sostenibles en los municipios vecinos de Quinchía,
+Belén de Umbría, Mistrató y Apía: caficultura de montaña, trapiches paneleros,
+biodiversidad y cultura de la colonización antioqueña.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+- [Svelte 5](https://svelte.dev/docs/svelte/v5-migration-guide) (runes) + TypeScript
+- [Vite](https://vite.dev) 8
+- [Tailwind CSS 4](https://tailwindcss.com) (configuración vía `@theme` en `src/app.css`)
+- [Leaflet](https://leafletjs.com) para el mapa interactivo del Eje Cafetero
+- Despliegue en GitHub Pages vía GitHub Actions
 
-## Need an official Svelte framework?
+## Requisitos
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- Node.js 20 o superior
+- npm
 
-## Technical considerations
+## Comandos
 
-**Why use this over SvelteKit?**
-
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```bash
+npm install        # instala dependencias
+npm run dev        # servidor de desarrollo con HMR
+npm run build      # build de producción en dist/
+npm run preview    # previsualiza el build
+npm run check      # typecheck (svelte-check + tsc)
 ```
+
+## Estructura
+
+```
+src/
+├── App.svelte               # composición de secciones
+├── app.css                  # tokens de color y utilidades de Tailwind 4
+├── lib/
+│   ├── actions.ts           # acción `reveal` (IntersectionObserver, respeta reduced-motion)
+│   ├── types.ts             # modelos de datos (Destination, BiodiversityFeature, ...)
+│   ├── data/
+│   │   └── content.ts       # TODO el contenido del sitio (ver "Contenido y fuentes")
+│   └── components/
+│       ├── Hero.svelte
+│       ├── Destinations.svelte
+│       ├── CoffeeCulture.svelte
+│       ├── AgroCulture.svelte
+│       ├── Biodiversity.svelte
+│       ├── Impact.svelte
+│       ├── MapSection.svelte
+│       ├── SeasonalCTA.svelte
+│       ├── Community.svelte
+│       ├── Navbar.svelte
+│       └── Footer.svelte
+.github/
+└── workflows/deploy.yml     # build + deploy a GitHub Pages al hacer push a master
+```
+
+Las secciones se renderizan en `src/App.svelte` en el siguiente orden:
+Hero → Destinations → CoffeeCulture → AgroCulture → Biodiversity → Impact →
+MapSection → SeasonalCTA → Community → Footer.
+
+## Contenido y fuentes
+
+Todo el contenido editorial vive centralizado en `src/lib/data/content.ts` y se
+tipa en `src/lib/types.ts`. No hay que editar componentes para cambiar textos:
+basta modificar los datos.
+
+Convenciones:
+
+- Los datos marcados en el código como verificados provienen de fuentes públicas
+  (PCC/UNESCO, Gobernación de Risaralda, DANE, UPRA, prensa regional).
+- Los marcados con `// TODO: verificar` deben validarse con la Alcaldía de Guática,
+  el Comité de Cafeteros de Risaralda u otra fuente oficial antes de publicarse.
+- No inventar cifras, testimonios, nombres ni especies sin fuente.
+
+### Fotografías
+
+Las imágenes se sirven desde **Wikimedia Commons** con licencias Creative Commons
+(CC BY / CC BY-SA), que exigen atribución. Al agregar o reemplazar una foto:
+
+1. Busca el archivo en [Wikimedia Commons](https://commons.wikimedia.org).
+2. Prefiere la miniatura (`upload.wikimedia.org/.../thumb/...`) a la resolución
+   necesaria para el recorte (`object-cover`).
+3. Conserva en el crédito: autor, licencia y enlace a la página del archivo.
+
+## Despliegue
+
+Cada push a `master` dispara `.github/workflows/deploy.yml`, que instala
+dependencias (`npm ci`), compila (`npm run build`) y publica `dist/` en GitHub
+Pages. La URL del sitio es:
+
+https://ceslep.github.io/EcoTurismoEjeCafetero/
+
+## Notas de desarrollo
+
+- `npm run build` puede fallar localmente si el binario nativo de rolldown
+  (`@rolldown/binding-<platform>`) no está disponible en el entorno; el CI
+  instala con `npm ci` y compila correctamente.
+- Los componentes usan runes de Svelte 5 (`$state`, `$effect`) y la acción
+  `reveal` para animaciones de entrada, que se desactivan con
+  `prefers-reduced-motion`.
