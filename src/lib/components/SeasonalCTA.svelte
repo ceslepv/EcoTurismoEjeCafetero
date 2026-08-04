@@ -3,25 +3,26 @@
   import { reveal } from '../actions';
 </script>
 
-<section id="booking" class="bg-cream py-20 lg:py-28">
+<section id="booking" class="bg-cream py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="bg-terra rounded-[2rem] p-10 md:p-14 lg:p-20 shadow-2xl shadow-terra/20" use:reveal>
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+    <div class="relative bg-gradient-to-br from-terra-dark via-terra to-terra-light rounded-[2.5rem] p-10 md:p-14 lg:p-20 shadow-2xl shadow-terra-dark/40 overflow-hidden" use:reveal>
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
         <div class="space-y-6 max-w-xl">
-          <span class="inline-block px-4 py-1.5 bg-white/15 text-white/90 text-xs font-semibold tracking-wider uppercase rounded-full">
+          <span class="inline-block px-4 py-1.5 bg-espresso/30 text-gold-light text-xs font-semibold tracking-wider uppercase rounded-full border border-gold/40">
             {seasonalEvent.tag}
           </span>
           <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-[1.1] tracking-tight">
             {seasonalEvent.title}
           </h2>
-          <p class="text-white/80 text-lg leading-relaxed">
+          <p class="text-white/90 text-lg leading-relaxed">
             {seasonalEvent.description}
           </p>
         </div>
         <div class="shrink-0">
           <a
             href="mailto:hola@ejecafetero.com?subject=Reserva%20de%20experiencia"
-            class="inline-flex items-center px-8 py-4 bg-white text-terra text-base font-bold rounded-full hover:bg-cream transition-all duration-300 hover:shadow-xl hover:shadow-black/10 hover:-translate-y-0.5 group cursor-pointer"
+            class="inline-flex items-center px-8 py-4 bg-white text-terra-dark text-base font-bold rounded-full hover:bg-cream transition-all duration-300 hover:shadow-xl hover:shadow-black/20 hover:-translate-y-0.5 group cursor-pointer"
           >
             {seasonalEvent.cta}
             <svg class="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

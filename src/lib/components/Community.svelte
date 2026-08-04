@@ -23,10 +23,10 @@
   ];
 </script>
 
-<section id="community" class="bg-parchment py-20 lg:py-28">
+<section id="community" class="bg-parchment py-24 lg:py-32">
   <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center" use:reveal>
     <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Comunidad</p>
-    <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight mb-5">
+    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight mb-5">
       Conecta con la comunidad de Guática
     </h2>
     <p class="text-stone text-lg max-w-2xl mx-auto mb-12">
@@ -39,12 +39,12 @@
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="group flex flex-col items-center gap-4 p-8 bg-white/70 rounded-3xl hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          class="group flex flex-col items-center gap-4 p-8 bg-white/70 rounded-[1.5rem] border border-espresso/5 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
           use:reveal={{ delay: 200 + i * 100 }}
           aria-label={`${link.label}: ${link.description}`}
         >
-          <div class="w-14 h-14 rounded-2xl bg-terra/10 flex items-center justify-center group-hover:bg-terra/20 transition-colors">
-            <svg class="w-7 h-7 text-terra" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="w-14 h-14 rounded-2xl bg-gold/15 flex items-center justify-center group-hover:bg-gold/25 transition-colors">
+            <svg class="w-7 h-7 text-terra-dark" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d={link.icon} />
             </svg>
           </div>
