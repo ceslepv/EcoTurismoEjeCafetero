@@ -115,6 +115,50 @@ export const cultureFeatures: CultureFeature[] = [
   },
 ];
 
+// TODO: verificar cada receta y su origen con guías y cocineras locales antes de publicar.
+export const gastronomyFeatures: CultureFeature[] = [
+  {
+    icon: 'plate',
+    title: 'Bandeja paisa y típico montañero',
+    description:
+      'Herencia de la colonización antioqueña: frijoles de carga, arroz, carne, chicharrón, plátano maduro, huevo y arepa, servidos en las fondas de las cabeceras y veredas.',
+  },
+  {
+    icon: 'fish',
+    title: 'Trucha arcoíris y pescado de río',
+    description:
+      'En las partes altas, la trucha criada en estanques de agua fría se sirve al ajillo, a la plancha o sobre patacón, acompañada de aguacate y ají.',
+  },
+  {
+    icon: 'flame',
+    title: 'Cocina de fogón y sancochos',
+    description:
+      'El fogón de leña sigue siendo el corazón de la cocina campesina: sancochos de gallina criolla, mazamorra de maíz con panela y quesos de la región.',
+  },
+];
+
+// TODO: verificar fechas y programas de las festividades con la Alcaldía de Guática.
+export const musicFeatures: CultureFeature[] = [
+  {
+    icon: 'music',
+    title: 'Ritmos andinos',
+    description:
+      'Bambuco, guabina y pasillo, junto con la música guasca y carrilera, narran la vida del campesino andino entre cuerdas y versos.',
+  },
+  {
+    icon: 'guitar',
+    title: 'Tiples, bandolas y duetos',
+    description:
+      'Duetos, estudiantinas y agrupaciones de cuerda pulsada con tiple, bandola y guitarra animan las fiestas patronales y las fondas de la región.',
+  },
+  {
+    icon: 'festival',
+    title: 'Fiestas de la cosecha y patronales',
+    description:
+      'Las veredas celebran la cosecha del café con música, gastronomía y encuentros de arriería y trova, manteniendo viva la memoria del territorio.',
+  },
+];
+
 export const agroCultureFeatures: AgroCultureFeature[] = [
   {
     icon: 'sugarcane',
