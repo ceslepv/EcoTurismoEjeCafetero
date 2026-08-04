@@ -1,6 +1,6 @@
 <script lang="ts">
   import { impactStats } from '../data/content';
-  import { reveal, counter } from '../actions';
+  import { reveal, counter, float } from '../actions';
 
   function statNumber(value: string) {
     return Number(value.replace(/\D/g, ''));
@@ -19,9 +19,9 @@
   };
 </script>
 
-<section id="impact" class="bg-espresso py-24 lg:py-32 relative overflow-hidden">
-  <div class="absolute -top-32 right-0 w-[480px] h-[480px] rounded-full bg-gold/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute -bottom-40 -left-24 w-[420px] h-[420px] rounded-full bg-forest/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
+<section id="impact" class="bg-espresso py-28 lg:py-40 relative overflow-hidden">
+  <div class="absolute -top-32 right-0 w-[480px] h-[480px] rounded-full bg-gold/10 blur-3xl pointer-events-none" aria-hidden="true" use:float={{ amount: 24, duration: 7 }}></div>
+  <div class="absolute -bottom-40 -left-24 w-[420px] h-[420px] rounded-full bg-forest/30 blur-3xl pointer-events-none" aria-hidden="true" use:float={{ amount: 30, duration: 9 }}></div>
 
   <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative">
     <div use:reveal>

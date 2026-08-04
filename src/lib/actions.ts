@@ -162,9 +162,9 @@ export const parallax: Action<HTMLElement, { amount?: number } | undefined> = (n
 };
 
 /**
- * Flotación continua suave (para acentos decorativos).
+ * Flotación continua suave (para acentos decorativos, incluye SVG).
  */
-export const float: Action<HTMLElement, { amount?: number; duration?: number } | undefined> = (
+export const float: Action<Element, { amount?: number; duration?: number } | undefined> = (
   node,
   options
 ) => {

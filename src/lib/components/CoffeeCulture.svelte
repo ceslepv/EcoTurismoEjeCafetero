@@ -16,19 +16,21 @@
   };
 </script>
 
-<section id="experiences" class="bg-sand py-24 lg:py-32">
+<section id="experiences" class="bg-sand py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <!-- Cabecera: café + identidad PCC -->
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
       <div class="relative" use:reveal={{ scale: 1.1, y: 0 }}>
-        <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
-          <img
-            src={photos.coffee.src}
-            alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
-            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="rounded-[1.5rem] aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10 p-3">
+          <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+            <img
+              src={photos.coffee.src}
+              alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
         <div class="absolute -bottom-6 left-6 lg:left-8 bg-espresso text-white rounded-2xl px-5 py-4 shadow-xl shadow-espresso/30">
           <p class="font-serif text-2xl leading-none text-gold-light">2011</p>
@@ -81,14 +83,16 @@
     <div class="mt-24 lg:mt-32">
       <div class="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
         <div class="lg:col-span-2 relative" use:reveal={{ scale: 1.1, y: 0 }}>
-          <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
-            <img
-              src={photos.bandeja.src}
-              alt="Bandeja paisa servida en las fondas de la región cafetera"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              loading="lazy"
-              decoding="async"
-            />
+          <div class="rounded-[1.5rem] aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10 p-3">
+            <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+              <img
+                src={photos.bandeja.src}
+                alt="Bandeja paisa servida en las fondas de la región cafetera"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
           <p class="text-stone text-[11px] mt-4 px-1">Bandeja paisa · Foto: {photos.bandeja.credit} ({photos.bandeja.license})</p>
         </div>
@@ -149,14 +153,16 @@
           </div>
         </div>
         <div class="lg:col-span-2 relative order-1 lg:order-2" use:reveal={{ delay: 150, scale: 1.1, y: 0 }}>
-          <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
-            <img
-              src={photos.tiple.src}
-              alt="Tiple, instrumento de cuerda de la música andina colombiana"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              loading="lazy"
-              decoding="async"
-            />
+          <div class="rounded-[1.5rem] aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10 p-3">
+            <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+              <img
+                src={photos.tiple.src}
+                alt="Tiple, instrumento de cuerda de la música andina colombiana"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
           <p class="text-stone text-[11px] mt-4 px-1">Tiple colombiano · Foto: {photos.tiple.credit} ({photos.tiple.license})</p>
         </div>

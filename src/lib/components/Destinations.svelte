@@ -4,7 +4,7 @@
   import { reveal } from '../actions';
 </script>
 
-<section id="destinations" class="bg-cream py-24 lg:py-32">
+<section id="destinations" class="bg-cream py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14" use:reveal>
       <div class="max-w-2xl">

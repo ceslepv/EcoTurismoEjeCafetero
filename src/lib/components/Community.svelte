@@ -23,7 +23,7 @@
   ];
 </script>
 
-<section id="community" class="bg-parchment py-24 lg:py-32">
+<section id="community" class="bg-parchment py-28 lg:py-40">
   <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center" use:reveal>
     <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Comunidad</p>
     <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight mb-5">

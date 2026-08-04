@@ -19,7 +19,7 @@
   };
 </script>
 
-<section id="agro" class="bg-cream py-24 lg:py-32">
+<section id="agro" class="bg-cream py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="max-w-2xl mb-14" use:reveal>
       <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Cultura agrícola</p>

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { seasonalEvent } from '../data/content';
-  import { reveal } from '../actions';
+  import { reveal, float } from '../actions';
 </script>
 
-<section id="booking" class="bg-cream py-24 lg:py-32">
+<section id="booking" class="bg-cream py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="relative bg-gradient-to-br from-terra-dark via-terra to-terra-light rounded-[2.5rem] p-10 md:p-14 lg:p-20 shadow-2xl shadow-terra-dark/40 overflow-hidden" use:reveal={{ scale: 0.94, y: 24 }}>
-      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/20 blur-3xl pointer-events-none" aria-hidden="true" use:float={{ amount: 18, duration: 7 }}></div>
       <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
-        <div class="space-y-6 max-w-xl">
+        <div class="space-y-6 max-w-xl" use:reveal={{ stagger: 0.1 }}>
           <span class="inline-block px-4 py-1.5 bg-espresso/30 text-gold-light text-xs font-semibold tracking-wider uppercase rounded-full border border-gold/40">
             {seasonalEvent.tag}
           </span>

@@ -27,7 +27,7 @@
   };
 </script>
 
-<section id="biodiversity" class="bg-sage py-24 lg:py-32">
+<section id="biodiversity" class="bg-sage py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
       <!-- Text Content -->
@@ -68,32 +68,38 @@
 
       <!-- Uniform Image Grid -->
       <div class="grid grid-cols-3 gap-4" use:reveal={{ stagger: 0.12 }}>
-        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
-          <img
-            src={photos.colibri.src}
-            alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
-            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="rounded-[1.5rem] aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10 p-3">
+          <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+            <img
+              src={photos.colibri.src}
+              alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
-        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
-          <img
-            src={photos.orquidea.src}
-            alt="Orquídea de montaña en Colombia"
-            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="rounded-[1.5rem] aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10 p-3">
+          <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+            <img
+              src={photos.orquidea.src}
+              alt="Orquídea de montaña en Colombia"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
-        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
-          <img
-            src={photos['bosque-niebla'].src}
-            alt="Sendero en bosque de niebla del cinturón cafetero"
-            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="rounded-[1.5rem] aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10 p-3">
+          <div class="w-full h-full overflow-hidden rounded-[1.1rem]">
+            <img
+              src={photos['bosque-niebla'].src}
+              alt="Sendero en bosque de niebla del cinturón cafetero"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
       <p class="lg:col-span-2 text-stone/80 text-[11px] mt-6">

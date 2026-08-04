@@ -88,11 +88,11 @@
   });
 </script>
 
-<section id="mapa" class="bg-sand py-24 lg:py-32">
+<section id="mapa" class="bg-sand py-28 lg:py-40">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
       <!-- Text -->
-      <div class="space-y-6 self-center" use:reveal>
+      <div class="space-y-6 self-center" use:reveal={{ stagger: 0.1 }}>
         <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Contexto geográfico</p>
         <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight">
           El Eje Cafetero, en un vistazo
@@ -184,6 +184,30 @@
 
   :global(.map-pin:hover .map-pin__label) {
     opacity: 1;
+  }
+
+  :global(.map-pin) {
+    animation: map-pin-pulse 2.4s ease-in-out infinite;
+  }
+
+  :global(.map-pin--main) {
+    animation-duration: 1.8s;
+  }
+
+  @keyframes map-pin-pulse {
+    0%,
+    100% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(166, 58, 43, 0.45);
+    }
+    50% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 12px rgba(166, 58, 43, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.map-pin) {
+      animation: none;
+    }
   }
 
   :global(.leaflet-popup-content) {
