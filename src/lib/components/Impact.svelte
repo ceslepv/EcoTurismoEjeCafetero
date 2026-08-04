@@ -29,7 +29,7 @@
     <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
       {#each impactStats as stat, i}
         <div
-          class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-[1.5rem] p-10 lg:p-12 hover:bg-white/10 hover:-translate-y-1 transition-all duration-500 group cursor-default"
+          class="bg-white/5 backdrop-blur-sm border border-white/20 rounded-[1.5rem] p-10 lg:p-12 hover:bg-white/10 hover:-translate-y-1 transition-all duration-500 group cursor-default"
           use:reveal={{ delay: 150 + i * 100 }}
         >
           <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/15 flex items-center justify-center group-hover:bg-gold/25 transition-colors">
