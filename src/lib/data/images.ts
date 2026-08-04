@@ -70,4 +70,10 @@ export const photos: Record<string, Photo> = {
     license: 'CC BY-SA 3.0',
     href: 'https://commons.wikimedia.org/wiki/File:Bosque_de_niebla_-_panoramio.jpg',
   },
+  bandeja: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Bandeja_paisa_30062011.jpg/960px-Bandeja_paisa_30062011.jpg',
+    credit: 'Dtarazona',
+    license: 'CC BY-SA 3.0',
+    href: 'https://commons.wikimedia.org/wiki/File:Bandeja_paisa_30062011.jpg',
+  },
 };
