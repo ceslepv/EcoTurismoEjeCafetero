@@ -17,10 +17,10 @@ export const photos: Record<string, Photo> = {
     href: 'https://commons.wikimedia.org/wiki/File:Gu%C3%A1tica_visto_desde_la_Via_Anserma_-_Riosucio_-_panoramio.jpg',
   },
   guatica: {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Guatica_belleza_natutal.jpg',
-    credit: 'Maikol Alexis',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Los_Chorros.jpg/1280px-Los_Chorros.jpg',
+    credit: 'Frague15',
     license: 'CC BY-SA 4.0',
-    href: 'https://commons.wikimedia.org/wiki/File:Guatica_belleza_natutal.jpg',
+    href: 'https://commons.wikimedia.org/wiki/File:Los_Chorros.jpg',
   },
   quinchia: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Cerro_Batero_Quinch%C3%ADa.jpg/1280px-Cerro_Batero_Quinch%C3%ADa.jpg',
