@@ -5,6 +5,8 @@
   const iconPaths: Record<string, string> = {
     coffee: 'M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-2v2m8-2v2M6 4v2m12-2v2',
     house: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z',
+    tale: 'M12 3a4 4 0 00-4 4v1h8V7a4 4 0 00-4-4zm-6 9v5a2 2 0 002 2h8a2 2 0 002-2v-5m-2 2H8m4 2H8m8-5h4l1 5h-5m-8-5H4l-1 5h5',
+    festival: 'M12 3l9 7h-9l-9 7 9-14zm0 0v18m-9-9h18m-4.5 9l1.5-3 1.5 3h-3zm-12 0l1.5-3L9 21H6z',
   };
 </script>
 
@@ -15,7 +17,7 @@
       <div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl shadow-forest/10" use:reveal>
         <img
           src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop"
-          alt="Casona cafetera tradicional"
+          alt="Casona de bahareque de la colonización antioqueña en el Paisaje Cultural Cafetero"
           class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
           loading="lazy"
         />
@@ -24,15 +26,16 @@
       <!-- Text Content -->
       <div class="space-y-8" use:reveal={{ delay: 150 }}>
         <div>
-          <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Patrimonio de la Humanidad</p>
+          <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Patrimonio UNESCO · 2011</p>
           <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
-            La Cultura Cafetera
+            Cultura Cafetera y PCC
           </h2>
         </div>
         <p class="text-stone text-lg leading-relaxed">
-          El Paisaje Cultural Cafetero no es solo una vista, es una historia de siglos
-          contada a través del trabajo manual, la arquitectura colonial de pueblos como
-          Salento y el sabor único de los granos cultivados en ceniza volcánica.
+          La colonización antioqueña del siglo XIX convirtió estas laderas en el
+          <strong class="text-charcoal font-semibold">Paisaje Cultural Cafetero</strong>, reconocido por la UNESCO en 2011.
+          Bahareque, café de sombrío y tradición oral se mantienen vivos en las
+          veredas de Guática y sus vecinos.
         </p>
         <div class="space-y-6">
           {#each cultureFeatures as feature}
@@ -50,10 +53,10 @@
           {/each}
         </div>
         <a
-          href="#destinations"
+          href="#agro"
           class="inline-flex items-center gap-2 text-forest font-semibold text-sm group cursor-pointer"
         >
-          Ver destinos
+          Descubre el campo de la región
           <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

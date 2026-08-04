@@ -27,11 +27,11 @@
   <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center" use:reveal>
     <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Comunidad</p>
     <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight mb-5">
-      Conecta con nuestra comunidad
+      Conecta con la comunidad de Guática
     </h2>
     <p class="text-stone text-lg max-w-2xl mx-auto mb-12">
-      Miles de viajeros, caficultores y amantes de la naturaleza ya forman parte de
-      este camino. Elige cómo quieres acompañarnos.
+      Caficultores, paneleros y guías locales abren sus fincas y veredas para que
+      conozcas el campo de verdad. Elige cómo quieres acompañarnos.
     </p>
     <div class="grid sm:grid-cols-3 gap-5" use:reveal={{ delay: 150 }}>
       {#each socialLinks as link, i}

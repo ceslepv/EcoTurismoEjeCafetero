@@ -67,7 +67,7 @@
       <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2l2.6 5.6L20 9.5l-4 4 .9 5.6L12 16.6 7.1 19.1 8 13.5l-4-4 5.4-1.9L12 2z" />
       </svg>
-      Turismo regenerativo en el Eje Cafetero
+      Guática, Risaralda · Paisaje Cultural Cafetero
     </div>
 
     <!-- Title -->
@@ -85,9 +85,9 @@
       class="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed motion-safe:animate-fade-in-up"
       style="animation-delay: 0.2s"
     >
-      Experiencias pensadas para familias, parejas, viajeros solos y adultos mayores:
-      senderos accesibles, cafés de origen y comunidades que abren sus puertas a quien
-      quiera conectar con la naturaleza y la cultura.
+      Guática y sus veredas te reciben entre cafetales, trapiches y bosques de niebla.
+      Experiencias de turismo regenerativo pensadas para familias, parejas, viajeros
+      solos y adultos mayores, en el occidente de Risaralda.
     </p>
 
     <!-- Audience chips -->

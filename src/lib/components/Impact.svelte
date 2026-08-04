@@ -6,6 +6,8 @@
     trees: 'M12 2L8 8h3v4H8l4 6 4-6h-3V8h3L12 2zM5 20h14',
     people: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
     co2: 'M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3',
+    map: 'M9 20l-6 2V6l6-2 6 2 6-2v16l-6 2-6-2zm0 0V6m6 2v14',
+    coffee: 'M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-2v2m8-2v2M6 4v2m12-2v2',
   };
 </script>
 
@@ -34,6 +36,14 @@
           </div>
           <div class="font-serif text-5xl lg:text-6xl text-forest mb-3 tracking-tight">{stat.value}</div>
           <div class="text-stone text-sm font-medium tracking-wide uppercase">{stat.label}</div>
+          {#if stat.verified}
+            <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest/10 text-forest text-[11px] font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              Dato verificado
+            </div>
+          {/if}
         </div>
       {/each}
     </div>

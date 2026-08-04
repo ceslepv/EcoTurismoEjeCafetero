@@ -2,15 +2,17 @@
   const currentYear = new Date().getFullYear();
 
   const discoverLinks = [
-    { label: 'Experiencias', href: '#experiences' },
     { label: 'Destinos', href: '#destinations' },
+    { label: 'Cultura Cafetera', href: '#experiences' },
+    { label: 'El Campo', href: '#agro' },
     { label: 'Biodiversidad', href: '#biodiversity' },
-    { label: 'Comunidad', href: '#community' },
+    { label: 'Mapa del PCC', href: '#mapa' },
   ];
 
   const infoLinks = [
     { label: 'Impacto', href: '#impact' },
     { label: 'Reservas', href: '#booking' },
+    { label: 'Comunidad', href: '#community' },
     { label: 'Escríbenos', href: 'mailto:hola@ejecafetero.com' },
   ];
 </script>
@@ -20,9 +22,10 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
       <!-- Brand -->
       <div class="lg:col-span-2 space-y-5">
-        <h3 class="font-serif text-2xl text-white">Eje Cafetero</h3>
+        <h3 class="font-serif text-2xl text-white">Guática, Risaralda</h3>
         <p class="text-white/60 text-sm leading-relaxed max-w-sm">
-          Preservando el corazón de los Andes a través de un turismo que honra la vida.
+          El pueblo más antiguo de Risaralda y su vereda, en el corazón del
+          Paisaje Cultural Cafetero declarado Patrimonio de la Humanidad.
         </p>
         <div class="flex gap-3">
           <a
@@ -77,8 +80,8 @@
 
     <!-- Bottom Bar -->
     <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-white/50 text-xs">© {currentYear} Eje Cafetero. Todos los derechos reservados.</p>
-      <p class="text-white/40 text-xs">Turismo regenerativo en los Andes colombianos</p>
+      <p class="text-white/50 text-xs">© {currentYear} Guática, Risaralda. Todos los derechos reservados.</p>
+      <p class="text-white/40 text-xs">Turismo regenerativo en el Paisaje Cultural Cafetero</p>
     </div>
   </div>
 </footer>

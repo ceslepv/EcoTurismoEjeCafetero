@@ -7,9 +7,9 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14" use:reveal>
       <div>
-        <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-3">Destinos</p>
+        <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-3">Municipios y veredas</p>
         <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
-          Corazones de la Montaña
+          Alrededor de Guática
         </h2>
       </div>
       <a
