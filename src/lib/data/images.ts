@@ -76,4 +76,10 @@ export const photos: Record<string, Photo> = {
     license: 'CC BY-SA 3.0',
     href: 'https://commons.wikimedia.org/wiki/File:Bandeja_paisa_30062011.jpg',
   },
+  tiple: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/8/83/Tiple.jpg',
+    credit: 'Andrés Cabrera',
+    license: 'CC BY-SA 3.0',
+    href: 'https://commons.wikimedia.org/wiki/File:Tiple.jpg',
+  },
 };

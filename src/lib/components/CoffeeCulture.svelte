@@ -18,10 +18,10 @@
 
 <section id="experiences" class="bg-sand py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <!-- Cabecera: café + identidad PCC -->
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-      <!-- Image -->
       <div class="relative" use:reveal>
-        <div class="rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl shadow-espresso/20">
+        <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
           <img
             src={photos.coffee.src}
             alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
@@ -37,7 +37,6 @@
         <p class="text-stone text-[11px] mt-4 px-1">Cosecha de café en Risaralda · Foto: {photos.coffee.credit} ({photos.coffee.license})</p>
       </div>
 
-      <!-- Text Content -->
       <div class="space-y-8" use:reveal={{ delay: 150 }}>
         <div>
           <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Patrimonio UNESCO · 2011</p>
@@ -51,16 +50,16 @@
             veredas de Guática y sus vecinos.
           </p>
         </div>
-        <div class="space-y-5">
+        <div class="space-y-4">
           {#each cultureFeatures as feature}
-            <div class="flex gap-5 items-start group">
+            <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
               <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
                 <svg class="w-6 h-6 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[feature.icon]} />
                 </svg>
               </div>
-              <div class="border-l-2 border-gold/30 pl-5">
-                <h3 class="font-serif text-xl text-charcoal mb-1">{feature.title}</h3>
+              <div>
+                <h3 class="font-serif text-lg text-charcoal mb-0.5">{feature.title}</h3>
                 <p class="text-stone text-sm leading-relaxed">{feature.description}</p>
               </div>
             </div>
@@ -78,10 +77,11 @@
       </div>
     </div>
 
+    <!-- Gastronomía -->
     <div class="mt-24 lg:mt-32">
-      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+      <div class="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
         <div class="lg:col-span-2 relative" use:reveal>
-          <div class="rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl shadow-espresso/20">
+          <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
             <img
               src={photos.bandeja.src}
               alt="Bandeja paisa servida en las fondas de la región cafetera"
@@ -101,16 +101,16 @@
             La mesa del occidente de Risaralda es herencia de la colonización antioqueña:
             recetas de fogón, maíz y queso que acompañan la cosecha durante todo el año.
           </p>
-          <div class="mt-8 space-y-5">
+          <div class="mt-8 space-y-4">
             {#each gastronomyFeatures as feature}
-              <div class="flex gap-5 items-start group">
+              <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
                 <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
                   <svg class="w-6 h-6 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[feature.icon]} />
                   </svg>
                 </div>
-                <div class="border-l-2 border-gold/30 pl-5">
-                  <h4 class="font-serif text-lg text-charcoal mb-1">{feature.title}</h4>
+                <div>
+                  <h4 class="font-serif text-lg text-charcoal mb-0.5">{feature.title}</h4>
                   <p class="text-stone text-sm leading-relaxed">{feature.description}</p>
                 </div>
               </div>
@@ -120,27 +120,46 @@
       </div>
     </div>
 
-    <div class="mt-24 lg:mt-32" use:reveal>
-      <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4 text-center">Sonidos del territorio</p>
-      <h3 class="font-serif text-3xl md:text-4xl text-charcoal leading-tight tracking-tight text-center">
-        Música y folclor
-      </h3>
-      <p class="text-stone text-lg leading-relaxed mt-4 max-w-2xl mx-auto text-center">
-        Tiple, bandola y guabina: las cuerdas que acompañan las fiestas patronales y los
-        encuentros de arriería del PCC.
-      </p>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        {#each musicFeatures as feature}
-          <div class="bg-white rounded-3xl p-6 shadow-lg shadow-espresso/5 border border-gold/10 hover:-translate-y-1 transition-transform">
-            <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[feature.icon]} />
-              </svg>
-            </div>
-            <h4 class="font-serif text-xl text-charcoal mb-2">{feature.title}</h4>
-            <p class="text-stone text-sm leading-relaxed">{feature.description}</p>
+    <!-- Música y folclor (espejo de la gastronomía) -->
+    <div class="mt-24 lg:mt-32">
+      <div class="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-3 order-2 lg:order-1" use:reveal>
+          <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Sonidos del territorio</p>
+          <h3 class="font-serif text-3xl md:text-4xl text-charcoal leading-tight tracking-tight">
+            Música y folclor
+          </h3>
+          <p class="text-stone text-lg leading-relaxed mt-4">
+            Tiple, bandola y guabina: las cuerdas que acompañan las fiestas patronales y los
+            encuentros de arriería del PCC.
+          </p>
+          <div class="mt-8 space-y-4">
+            {#each musicFeatures as feature}
+              <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
+                  <svg class="w-6 h-6 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[feature.icon]} />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-serif text-lg text-charcoal mb-0.5">{feature.title}</h4>
+                  <p class="text-stone text-sm leading-relaxed">{feature.description}</p>
+                </div>
+              </div>
+            {/each}
           </div>
-        {/each}
+        </div>
+        <div class="lg:col-span-2 relative order-1 lg:order-2" use:reveal={{ delay: 150 }}>
+          <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
+            <img
+              src={photos.tiple.src}
+              alt="Tiple, instrumento de cuerda de la música andina colombiana"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <p class="text-stone text-[11px] mt-4 px-1">Tiple colombiano · Foto: {photos.tiple.credit} ({photos.tiple.license})</p>
+        </div>
       </div>
     </div>
   </div>

@@ -46,7 +46,7 @@
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           {#each biodiversityFeatures as feature}
-            <div class="flex items-center gap-3 p-4 bg-white/70 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 group">
+            <div class="flex items-center gap-3 p-4 bg-white/70 rounded-2xl border border-espresso/15 hover:bg-white hover:border-gold/40 hover:shadow-md transition-all duration-300 group">
               <div class="w-10 h-10 rounded-xl bg-forest/10 flex items-center justify-center shrink-0 group-hover:bg-forest/15 transition-colors">
                 <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconMap[feature.icon]} />
@@ -66,38 +66,34 @@
         </div>
       </div>
 
-      <!-- Bento Image Grid -->
-      <div class="grid grid-cols-2 gap-4" use:reveal={{ delay: 200 }}>
-        <div class="space-y-4">
-          <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] shadow-lg shadow-espresso/10">
-            <img
-              src={photos.colibri.src}
-              alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="rounded-[1.5rem] overflow-hidden aspect-square shadow-lg shadow-espresso/10">
-            <img
-              src={photos.orquidea.src}
-              alt="Orquídea de montaña en Colombia"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+      <!-- Uniform Image Grid -->
+      <div class="grid grid-cols-3 gap-4" use:reveal={{ delay: 200 }}>
+        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
+          <img
+            src={photos.colibri.src}
+            alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <div class="pt-10">
-          <div class="rounded-[1.5rem] overflow-hidden aspect-[3/5] shadow-lg shadow-espresso/10">
-            <img
-              src={photos['bosque-niebla'].src}
-              alt="Sendero en bosque de niebla del cinturón cafetero"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
+          <img
+            src={photos.orquidea.src}
+            alt="Orquídea de montaña en Colombia"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
+          <img
+            src={photos['bosque-niebla'].src}
+            alt="Sendero en bosque de niebla del cinturón cafetero"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
       <p class="lg:col-span-2 text-stone/80 text-[11px] mt-6">
