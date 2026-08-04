@@ -11,43 +11,50 @@
   };
 </script>
 
-<section id="experiences" class="bg-parchment py-20 lg:py-28">
+<section id="experiences" class="bg-sand py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
       <!-- Image -->
-      <div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl shadow-forest/10" use:reveal>
-        <img
-          src={photos.coffee.src}
-          alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
-          class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-          loading="lazy"
-        />
-        <p class="text-stone text-[11px] mt-2 px-1">Cosecha de café en Risaralda · Foto: {photos.coffee.credit} ({photos.coffee.license})</p>
+      <div class="relative" use:reveal>
+        <div class="rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl shadow-espresso/20">
+          <img
+            src={photos.coffee.src}
+            alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="absolute -bottom-6 left-6 lg:left-8 bg-espresso text-white rounded-2xl px-5 py-4 shadow-xl shadow-espresso/30">
+          <p class="font-serif text-2xl leading-none text-gold-light">2011</p>
+          <p class="text-white/70 text-xs mt-1 tracking-wide uppercase">Patrimonio UNESCO · PCC</p>
+        </div>
+        <p class="text-stone text-[11px] mt-4 px-1">Cosecha de café en Risaralda · Foto: {photos.coffee.credit} ({photos.coffee.license})</p>
       </div>
 
       <!-- Text Content -->
       <div class="space-y-8" use:reveal={{ delay: 150 }}>
         <div>
           <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Patrimonio UNESCO · 2011</p>
-          <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
+          <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight">
             Cultura Cafetera y PCC
           </h2>
+          <p class="text-stone text-lg leading-relaxed mt-5">
+            La colonización antioqueña del siglo XIX convirtió estas laderas en el
+            <strong class="text-charcoal font-semibold">Paisaje Cultural Cafetero</strong>, reconocido por la UNESCO en 2011.
+            Bahareque, café de sombrío y tradición oral se mantienen vivos en las
+            veredas de Guática y sus vecinos.
+          </p>
         </div>
-        <p class="text-stone text-lg leading-relaxed">
-          La colonización antioqueña del siglo XIX convirtió estas laderas en el
-          <strong class="text-charcoal font-semibold">Paisaje Cultural Cafetero</strong>, reconocido por la UNESCO en 2011.
-          Bahareque, café de sombrío y tradición oral se mantienen vivos en las
-          veredas de Guática y sus vecinos.
-        </p>
-        <div class="space-y-6">
+        <div class="space-y-5">
           {#each cultureFeatures as feature}
-            <div class="flex gap-5 p-5 bg-white/60 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-md group">
-              <div class="w-14 h-14 rounded-xl bg-forest/10 flex items-center justify-center shrink-0 group-hover:bg-forest/20 transition-colors">
-                <svg class="w-7 h-7 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex gap-5 items-start group">
+              <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
+                <svg class="w-6 h-6 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[feature.icon]} />
                 </svg>
               </div>
-              <div>
+              <div class="border-l-2 border-gold/30 pl-5">
                 <h3 class="font-serif text-xl text-charcoal mb-1">{feature.title}</h3>
                 <p class="text-stone text-sm leading-relaxed">{feature.description}</p>
               </div>

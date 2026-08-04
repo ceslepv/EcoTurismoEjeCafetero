@@ -11,7 +11,7 @@
 
   const productColors: Record<string, string> = {
     cafe: 'bg-terra/10 text-terra group-hover:bg-terra/20',
-    panela: 'bg-terra/10 text-terra group-hover:bg-terra/20',
+    panela: 'bg-gold/15 text-terra-dark group-hover:bg-gold/25',
     platano: 'bg-moss/10 text-moss group-hover:bg-moss/20',
     citricos: 'bg-moss/10 text-moss group-hover:bg-moss/20',
     ganaderia: 'bg-moss/10 text-moss group-hover:bg-moss/20',
@@ -19,11 +19,11 @@
   };
 </script>
 
-<section id="agro" class="bg-cream py-20 lg:py-28">
+<section id="agro" class="bg-cream py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="max-w-2xl mb-14" use:reveal>
       <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Cultura agrícola</p>
-      <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight">
         El Campo, Despensa de Risaralda
       </h2>
       <p class="text-stone text-lg leading-relaxed mt-5">
@@ -35,7 +35,7 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {#each agroCultureFeatures as feature, i}
         <div
-          class="group bg-parchment rounded-3xl p-8 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          class="group bg-parchment rounded-[1.5rem] p-8 border border-espresso/5 shadow-sm shadow-espresso/5 hover:bg-white hover:shadow-xl hover:shadow-espresso/10 hover:-translate-y-1.5 transition-all duration-300"
           use:reveal={{ delay: 100 + i * 100 }}
         >
           <div
