@@ -1,5 +1,6 @@
 <script lang="ts">
   import { destinations } from '../data/content';
+  import { photos } from '../data/images';
   import { reveal } from '../actions';
 </script>
 
@@ -54,6 +55,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
+            <span class="block mt-3 text-[10px] text-white/50">Foto: {photos[dest.id].credit} ({photos[dest.id].license})</span>
           </div>
         </a>
       {/each}

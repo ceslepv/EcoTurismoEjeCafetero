@@ -1,5 +1,6 @@
 <script lang="ts">
   import { cultureFeatures } from '../data/content';
+  import { photos } from '../data/images';
   import { reveal } from '../actions';
 
   const iconPaths: Record<string, string> = {
@@ -16,11 +17,12 @@
       <!-- Image -->
       <div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl shadow-forest/10" use:reveal>
         <img
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop"
-          alt="Casona de bahareque de la colonización antioqueña en el Paisaje Cultural Cafetero"
+          src={photos.coffee.src}
+          alt="Recolección de café en el occidente de Risaralda, Paisaje Cultural Cafetero"
           class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
           loading="lazy"
         />
+        <p class="text-stone text-[11px] mt-2 px-1">Cosecha de café en Risaralda · Foto: {photos.coffee.credit} ({photos.coffee.license})</p>
       </div>
 
       <!-- Text Content -->

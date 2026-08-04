@@ -1,5 +1,6 @@
 <script lang="ts">
   import { biodiversityFeatures } from '../data/content';
+  import { photos } from '../data/images';
   import { reveal } from '../actions';
 
   const iconMap: Record<string, string> = {
@@ -61,16 +62,16 @@
         <div class="space-y-4">
           <div class="rounded-2xl overflow-hidden aspect-[3/4]">
             <img
-              src="https://images.unsplash.com/photo-1555169062-013468b47731?w=400&h=500&fit=crop"
-              alt="Ave tropical en bosque andino de Risaralda"
+              src={photos.colibri.src}
+              alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
             />
           </div>
           <div class="rounded-2xl overflow-hidden aspect-square">
             <img
-              src="https://images.unsplash.com/photo-1462275646964-a0e3c11f18a6?w=400&h=400&fit=crop"
-              alt="Orquídea de montaña en el occidente de Risaralda"
+              src={photos.orquidea.src}
+              alt="Orquídea de montaña en Colombia"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
             />
@@ -79,7 +80,7 @@
         <div class="pt-8">
           <div class="rounded-2xl overflow-hidden aspect-[3/5]">
             <img
-              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=600&fit=crop"
+              src={photos['bosque-niebla'].src}
               alt="Sendero en bosque de niebla del cinturón cafetero"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
@@ -87,6 +88,9 @@
           </div>
         </div>
       </div>
+      <p class="col-span-2 text-stone/70 text-[11px] mt-6">
+        Fotos: {photos.colibri.credit}, {photos.orquidea.credit} y {photos['bosque-niebla'].credit} (Wikimedia Commons, {photos.colibri.license}, {photos.orquidea.license} y {photos['bosque-niebla'].license}).
+      </p>
     </div>
   </div>
 </section>

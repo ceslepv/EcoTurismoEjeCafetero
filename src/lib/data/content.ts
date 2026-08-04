@@ -7,6 +7,7 @@ import type {
   NavItem,
   SeasonalEvent,
 } from '../types';
+import { photos } from './images';
 
 /**
  * Datos del sitio — Guática (Risaralda) y su área de influencia en el Paisaje
@@ -34,7 +35,7 @@ export const destinations: Destination[] = [
     municipio: 'Guática',
     description:
       'El pueblo más antiguo de Risaralda, cuna de la colonización antioqueña y hogar de la Reserva Natural La Cristalina, ideal para el senderismo y el aviturismo.',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+    image: photos.guatica.src,
     highlights: ['Reserva La Cristalina', 'Jardín Botánico Gamonrá', 'Cascadas Las Diosas', 'Avistamiento de aves'],
     coordenadas: { lat: 5.3164, lng: -75.7983 },
   },
@@ -44,7 +45,7 @@ export const destinations: Destination[] = [
     municipio: 'Quinchía',
     description:
       'Tradición étnica viva: las tribus Guaqueramaes, Tapascos e Irras dieron nombre a estas montañas, hoy reconocidas por sus cafés de especialidad.',
-    image: 'https://images.unsplash.com/photo-1588413949674-6c6e54ab6ea0?w=600&h=400&fit=crop',
+    image: photos.quinchia.src,
     highlights: ['Cafés de especialidad', 'Fiestas de la aloja', 'Miradores', 'Cultura ancestral'],
     // TODO: verificar coordenadas con fuente oficial
     coordenadas: { lat: 5.34, lng: -75.73 },
@@ -55,7 +56,7 @@ export const destinations: Destination[] = [
     municipio: 'Belén de Umbría',
     description:
       'Ejemplo de mestizaje cultural y una de las mayores fronteras agrícolas de Risaralda, entre cafetales, trapiches y veredas ganaderas.',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop',
+    image: photos['belen-de-umbria'].src,
     highlights: ['Frontera agrícola', 'Trapiches paneleros', 'Arquitectura de bahareque', 'Café de montaña'],
     // TODO: verificar coordenadas con fuente oficial
     coordenadas: { lat: 5.201, lng: -75.869 },
@@ -66,7 +67,7 @@ export const destinations: Destination[] = [
     municipio: 'Mistrató',
     description:
       'Puerta de entrada a los resguardos indígenas Embera Chamí del occidente de Risaralda. Visítalo con respeto por su cultura y territorio.',
-    image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+    image: photos.mistrato.src,
     highlights: ['Resguardos Embera Chamí', 'Río Mistrató', 'Bosques nativos', 'Turismo comunitario'],
     // TODO: verificar coordenadas con fuente oficial
     coordenadas: { lat: 5.296, lng: -75.884 },
@@ -77,7 +78,7 @@ export const destinations: Destination[] = [
     municipio: 'Apía',
     description:
       'Fundada en 1883 por colonos llegados de Marmato, es reconocida por su café de especialidad, sus casonas de bahareque y su cocina tradicional.',
-    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop',
+    image: photos.apia.src,
     highlights: ['Café de especialidad', 'Casonas de bahareque', 'Gallina enterrada', 'Vinos artesanales'],
     // TODO: verificar coordenadas con fuente oficial
     coordenadas: { lat: 5.106, lng: -75.943 },
