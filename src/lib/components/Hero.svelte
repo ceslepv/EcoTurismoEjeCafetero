@@ -44,7 +44,7 @@
   }
 </script>
 
-<section id="inicio" aria-labelledby="hero-title" class="relative min-h-svh flex items-center justify-center overflow-hidden bg-forest-dark">
+<section id="inicio" aria-labelledby="hero-title" class="relative min-h-svh flex items-center justify-center overflow-hidden bg-espresso">
   <!-- Background -->
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
@@ -54,10 +54,12 @@
       style="transform: translate3d(0, {offset * 0.2}px, 0)"
       loading="eager"
       fetchpriority="high"
+      decoding="async"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-forest-dark/85 via-forest/55 to-forest-dark/95"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-transparent to-forest-dark/40"></div>
-    <p class="absolute bottom-6 left-6 z-10 text-white/50 text-[11px]">
+    <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 via-espresso/50 to-espresso/95"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-espresso/70 via-transparent to-espresso/45"></div>
+    <div class="absolute inset-0 bg-gold/10 mix-blend-soft-light"></div>
+    <p class="absolute bottom-6 left-6 z-10 text-white/60 text-[11px]">
       Guática desde la vía Anserma–Riosucio · Foto: {photos.hero.credit} ({photos.hero.license})
     </p>
   </div>
@@ -66,22 +68,24 @@
   <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-28 pb-24">
     <!-- Eyebrow badge -->
     <div
-      class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-xs sm:text-sm font-medium tracking-wide mb-8 motion-safe:animate-fade-in-up"
+      class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-white text-xs sm:text-sm font-medium tracking-wide mb-8 motion-safe:animate-fade-in-up"
     >
-      <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2l2.6 5.6L20 9.5l-4 4 .9 5.6L12 16.6 7.1 19.1 8 13.5l-4-4 5.4-1.9L12 2z" />
-      </svg>
+      <span class="w-6 h-6 rounded-full bg-gold/90 flex items-center justify-center">
+        <svg class="w-3.5 h-3.5 text-espresso" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.6 5.6L20 9.5l-4 4 .9 5.6L12 16.6 7.1 19.1 8 13.5l-4-4 5.4-1.9L12 2z" />
+        </svg>
+      </span>
       Guática, Risaralda · Paisaje Cultural Cafetero
     </div>
 
     <!-- Title -->
     <h1
       id="hero-title"
-      class="font-serif text-[44px] sm:text-6xl md:text-7xl lg:text-[80px] text-white leading-[1.05] mb-6 tracking-tight motion-safe:animate-fade-in-up"
+      class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[88px] text-white leading-[1.03] mb-7 tracking-tight motion-safe:animate-fade-in-up"
       style="animation-delay: 0.1s"
     >
       La tierra respira café<br />
-      <span class="text-white italic">y acoge a todas las personas</span>
+      <span class="text-white italic font-light">y acoge a todas las personas</span>
     </h1>
 
     <!-- Subtitle -->
@@ -121,7 +125,7 @@
     >
       <button
         onclick={() => scrollTo('#experiences')}
-        class="inline-flex items-center gap-2 px-8 py-4 bg-terra text-white text-base font-semibold rounded-full hover:bg-terra-dark transition-all duration-300 hover:shadow-2xl hover:shadow-terra/40 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-terra/50 focus-visible:outline-none cursor-pointer w-full sm:w-auto justify-center"
+        class="inline-flex items-center gap-2 px-8 py-4 bg-gold text-espresso text-base font-bold rounded-full hover:bg-gold-light transition-all duration-300 hover:shadow-2xl hover:shadow-gold/40 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-gold/50 focus-visible:outline-none cursor-pointer w-full sm:w-auto justify-center"
       >
         Explora Experiencias
         <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -155,14 +159,14 @@
   <!-- Floating Booking Button -->
   <button
     onclick={() => scrollTo('#booking')}
-    class="fixed bottom-8 right-8 z-50 group w-14 h-14 bg-terra text-white rounded-full shadow-xl shadow-terra/40 flex items-center justify-center hover:bg-terra-dark hover:scale-110 transition-all duration-300 focus-visible:ring-4 focus-visible:ring-terra/50 focus-visible:outline-none cursor-pointer motion-safe:animate-pulse-soft"
+    class="fixed bottom-8 right-8 z-50 group w-14 h-14 bg-gold text-espresso rounded-full shadow-xl shadow-gold/40 flex items-center justify-center hover:bg-gold-light hover:scale-110 transition-all duration-300 focus-visible:ring-4 focus-visible:ring-gold/50 focus-visible:outline-none cursor-pointer motion-safe:animate-pulse-soft"
     aria-label="Reservar tu experiencia"
   >
     <span class="sr-only">Reservar</span>
     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
     </svg>
-    <span class="absolute right-full mr-3 px-3 py-1.5 text-xs font-medium text-forest bg-cream rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+    <span class="absolute right-full mr-3 px-3 py-1.5 text-xs font-medium text-espresso bg-cream rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 whitespace-nowrap">
       Reserva tu experiencia
     </span>
   </button>

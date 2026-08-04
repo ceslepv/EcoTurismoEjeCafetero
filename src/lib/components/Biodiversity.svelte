@@ -18,77 +18,89 @@
     fauna: 'Fauna',
     ecosistema: 'Ecosistemas',
   };
+
+  const categoryColors: Record<string, string> = {
+    ave: 'bg-terra/10 text-terra-dark',
+    flora: 'bg-gold/15 text-terra-dark',
+    fauna: 'bg-moss/10 text-moss',
+    ecosistema: 'bg-forest/10 text-forest',
+  };
 </script>
 
-<section id="biodiversity" class="bg-sage py-20 lg:py-28">
+<section id="biodiversity" class="bg-sage py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
       <!-- Text Content -->
       <div class="space-y-8" use:reveal>
         <div>
           <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Biodiversidad</p>
-          <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
+          <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight">
             Vida en el cafetal sombreado
           </h2>
+          <p class="text-stone text-lg leading-relaxed max-w-lg mt-5">
+            Los bosques andinos y subandinos del occidente risaraldense albergan
+            colibríes y tángaras que encuentran refugio en los cafetales con sombrío.
+            Ríos como el Guática y reservas como La Cristalina y el Jardín Botánico
+            Gamonrá sostienen este corredor de vida.
+          </p>
         </div>
-        <p class="text-stone text-lg leading-relaxed max-w-lg">
-          Los bosques andinos y subandinos del occidente risaraldense albergan
-          colibríes y tángaras que encuentran refugio en los cafetales con sombrío.
-          Ríos como el Guática y reservas como La Cristalina y el Jardín Botánico
-          Gamonrá sostienen este corredor de vida.
-        </p>
-        <div class="flex flex-wrap gap-3">
+        <div class="grid sm:grid-cols-2 gap-4">
           {#each biodiversityFeatures as feature}
-            <div class="flex flex-col gap-2 p-5 bg-white/70 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 group min-w-[140px]">
-              <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl bg-forest/10 flex items-center justify-center group-hover:bg-forest/20 transition-colors">
-                  <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconMap[feature.icon]} />
-                  </svg>
-                </div>
-                <span class="text-xs font-bold tracking-wide uppercase text-terra">{feature.categoria ? categoryLabels[feature.categoria] : ''}</span>
+            <div class="flex items-center gap-3 p-4 bg-white/70 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 group">
+              <div class="w-10 h-10 rounded-xl bg-forest/10 flex items-center justify-center shrink-0 group-hover:bg-forest/15 transition-colors">
+                <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconMap[feature.icon]} />
+                </svg>
               </div>
-              <span class="text-sm font-medium text-charcoal">{feature.label}</span>
-              {#if feature.nombreCientifico}
-                <span class="text-xs italic text-stone">{feature.nombreCientifico}</span>
-              {/if}
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase mb-1 {feature.categoria ? categoryColors[feature.categoria] : ''}">
+                  {feature.categoria ? categoryLabels[feature.categoria] : ''}
+                </span>
+                <p class="text-sm font-medium text-charcoal leading-tight">{feature.label}</p>
+                {#if feature.nombreCientifico}
+                  <p class="text-xs italic text-stone">{feature.nombreCientifico}</p>
+                {/if}
+              </div>
             </div>
           {/each}
         </div>
       </div>
 
-      <!-- Image Grid -->
+      <!-- Bento Image Grid -->
       <div class="grid grid-cols-2 gap-4" use:reveal={{ delay: 200 }}>
         <div class="space-y-4">
-          <div class="rounded-2xl overflow-hidden aspect-[3/4]">
+          <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] shadow-lg shadow-espresso/10">
             <img
               src={photos.colibri.src}
               alt="Colibrí chillón (Colibrí coruscans) en los Andes colombianos"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
+              decoding="async"
             />
           </div>
-          <div class="rounded-2xl overflow-hidden aspect-square">
+          <div class="rounded-[1.5rem] overflow-hidden aspect-square shadow-lg shadow-espresso/10">
             <img
               src={photos.orquidea.src}
               alt="Orquídea de montaña en Colombia"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
-        <div class="pt-8">
-          <div class="rounded-2xl overflow-hidden aspect-[3/5]">
+        <div class="pt-10">
+          <div class="rounded-[1.5rem] overflow-hidden aspect-[3/5] shadow-lg shadow-espresso/10">
             <img
               src={photos['bosque-niebla'].src}
               alt="Sendero en bosque de niebla del cinturón cafetero"
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
       </div>
-      <p class="col-span-2 text-stone/70 text-[11px] mt-6">
+      <p class="lg:col-span-2 text-stone/80 text-[11px] mt-6">
         Fotos: {photos.colibri.credit}, {photos.orquidea.credit} y {photos['bosque-niebla'].credit} (Wikimedia Commons, {photos.colibri.license}, {photos.orquidea.license} y {photos['bosque-niebla'].license}).
       </p>
     </div>

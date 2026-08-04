@@ -19,20 +19,20 @@
   ];
 </script>
 
-<footer class="bg-forest-dark text-white/70">
+<footer class="bg-espresso text-white/75">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
       <!-- Brand -->
       <div class="lg:col-span-2 space-y-5">
         <h3 class="font-serif text-2xl text-white">Guática, Risaralda</h3>
-        <p class="text-white/60 text-sm leading-relaxed max-w-sm">
+        <p class="text-white/70 text-sm leading-relaxed max-w-sm">
           El pueblo más antiguo de Risaralda y su vereda, en el corazón del
           Paisaje Cultural Cafetero declarado Patrimonio de la Humanidad.
         </p>
         <div class="flex gap-3">
           <a
             href="#experiences"
-            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/85 hover:bg-gold hover:text-espresso transition-colors"
             aria-label="Explorar experiencias"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -41,7 +41,7 @@
           </a>
           <a
             href="mailto:hola@ejecafetero.com"
-            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/85 hover:bg-gold hover:text-espresso transition-colors"
             aria-label="Enviar correo"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -57,7 +57,7 @@
         <ul class="space-y-3">
           {#each discoverLinks as link}
             <li>
-              <a href={link.href} class="text-white/60 text-sm hover:text-white transition-colors">
+              <a href={link.href} class="text-white/70 text-sm hover:text-gold-light transition-colors">
                 {link.label}
               </a>
             </li>
@@ -71,7 +71,7 @@
         <ul class="space-y-3">
           {#each infoLinks as link}
             <li>
-              <a href={link.href} class="text-white/60 text-sm hover:text-white transition-colors">
+              <a href={link.href} class="text-white/70 text-sm hover:text-gold-light transition-colors">
                 {link.label}
               </a>
             </li>
@@ -83,10 +83,10 @@
     <!-- Photo credits -->
     <div class="mt-16 pt-8 border-t border-white/10">
       <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-white mb-4">Fotografías</h4>
-      <p class="text-white/50 text-xs leading-relaxed max-w-4xl">
+      <p class="text-white/60 text-xs leading-relaxed max-w-4xl">
         Fotografías de
         {#each Object.entries(photos) as [label, photo], i}
-          <a href={photo.href} target="_blank" rel="noopener noreferrer" class="text-white/70 underline underline-offset-2 hover:text-white transition-colors">
+          <a href={photo.href} target="_blank" rel="noopener noreferrer" class="text-white/80 underline underline-offset-2 hover:text-gold-light transition-colors">
             {photo.credit}
           </a>
           ({photo.license}){i < Object.keys(photos).length - 1 ? ' · ' : ''}
@@ -97,8 +97,8 @@
 
     <!-- Bottom Bar -->
     <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-white/50 text-xs">© {currentYear} Guática, Risaralda. Todos los derechos reservados.</p>
-      <p class="text-white/40 text-xs">Turismo regenerativo en el Paisaje Cultural Cafetero</p>
+      <p class="text-white/70 text-xs">© {currentYear} Guática, Risaralda. Todos los derechos reservados.</p>
+      <p class="text-white/60 text-xs">Turismo regenerativo en el Paisaje Cultural Cafetero</p>
     </div>
   </div>
 </footer>
