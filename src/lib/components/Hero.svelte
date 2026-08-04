@@ -54,7 +54,7 @@
       loading="eager"
       fetchpriority="high"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-forest-dark/80 via-forest/40 to-forest-dark/90"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-forest-dark/85 via-forest/55 to-forest-dark/95"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-transparent to-forest-dark/40"></div>
   </div>
 
@@ -64,30 +64,30 @@
     <div
       class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-xs sm:text-sm font-medium tracking-wide mb-8 motion-safe:animate-fade-in-up"
     >
-      <svg class="w-4 h-4 text-terra-light" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2l2.6 5.6L20 9.5l-4 4 .9 5.6L12 16.6 7.1 19.1 8 13.5l-4-4 5.4-1.9L12 2z" />
       </svg>
-      Turismo regenerativo en el Eje Cafetero
+      Guática, Risaralda · Paisaje Cultural Cafetero
     </div>
 
     <!-- Title -->
     <h1
       id="hero-title"
-      class="font-serif text-[44px] sm:text-6xl md:text-7xl lg:text-[80px] text-cream leading-[1.05] mb-6 tracking-tight motion-safe:animate-fade-in-up"
+      class="font-serif text-[44px] sm:text-6xl md:text-7xl lg:text-[80px] text-white leading-[1.05] mb-6 tracking-tight motion-safe:animate-fade-in-up"
       style="animation-delay: 0.1s"
     >
       La tierra respira café<br />
-      <span class="text-terra-light italic">y acoge a todas las personas</span>
+      <span class="text-white italic">y acoge a todas las personas</span>
     </h1>
 
     <!-- Subtitle -->
     <p
-      class="text-white/85 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed motion-safe:animate-fade-in-up"
+      class="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed motion-safe:animate-fade-in-up"
       style="animation-delay: 0.2s"
     >
-      Experiencias pensadas para familias, parejas, viajeros solos y adultos mayores:
-      senderos accesibles, cafés de origen y comunidades que abren sus puertas a quien
-      quiera conectar con la naturaleza y la cultura.
+      Guática y sus veredas te reciben entre cafetales, trapiches y bosques de niebla.
+      Experiencias de turismo regenerativo pensadas para familias, parejas, viajeros
+      solos y adultos mayores, en el occidente de Risaralda.
     </p>
 
     <!-- Audience chips -->
@@ -100,9 +100,9 @@
       {#each audiences as audience}
         <span
           role="listitem"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-white/85 text-sm backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 hover:border-white/25 cursor-default"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/15 text-white/95 text-sm backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 hover:border-white/25 cursor-default"
         >
-          <svg class="w-4 h-4 text-terra-light" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d={audience.icon} />
           </svg>
           {audience.label}
@@ -144,7 +144,7 @@
       Descubre
     </span>
     <span class="w-6 h-10 rounded-full border-2 border-white/40 flex justify-center pt-2">
-      <span class="scroll-dot w-1 h-2 rounded-full bg-terra-light"></span>
+      <span class="scroll-dot w-1 h-2 rounded-full bg-white"></span>
     </span>
   </button>
 

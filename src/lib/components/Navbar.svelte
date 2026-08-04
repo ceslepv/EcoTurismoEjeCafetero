@@ -1,8 +1,13 @@
 <script lang="ts">
   import { navItems } from '../data/content';
+  import { onMount } from 'svelte';
 
   let scrolled = $state(false);
   let mobileOpen = $state(false);
+  let activeSection = $state('#destinations');
+
+  let mobilePanel = $state<HTMLDivElement>();
+  let toggleButton = $state<HTMLButtonElement>();
 
   function handleScroll() {
     scrolled = window.scrollY > 50;
@@ -13,11 +18,52 @@
     const el = document.querySelector(href);
     el?.scrollIntoView({ behavior: 'smooth' });
   }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      mobileOpen = false;
+      toggleButton?.focus();
+      return;
+    }
+    if (event.key === 'Tab' && mobileOpen && mobilePanel) {
+      const focusables = mobilePanel.querySelectorAll<HTMLElement>(
+        'button, a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  onMount(() => {
+    const sections = navItems.map((item) => document.querySelector(item.href)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            activeSection = `#${entry.target.id}`;
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((section) => observer.observe(section as Element));
+    return () => observer.disconnect();
+  });
 </script>
 
-<svelte:window onscroll={handleScroll} />
+<svelte:window onscroll={handleScroll} onkeydown={handleKeydown} />
 
 <nav
+  aria-label="Navegación principal"
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 {scrolled
     ? 'bg-cream/95 backdrop-blur-md shadow-sm'
     : 'bg-transparent'}"
@@ -25,19 +71,27 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex items-center justify-between h-18 lg:h-20">
       <!-- Logo -->
-      <a href="/" class="font-serif text-2xl lg:text-[28px] text-forest tracking-tight">
-        Eje Cafetero
+      <a href="#inicio" onclick={() => scrollTo('#inicio')} class="flex flex-col leading-tight cursor-pointer">
+        <span class="font-serif text-2xl lg:text-[28px] text-forest tracking-tight">Guática</span>
+        <span class="text-[11px] font-medium tracking-[0.18em] uppercase text-terra">Risaralda · PCC</span>
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden lg:flex items-center gap-10">
+      <div class="hidden lg:flex items-center gap-8">
         {#each navItems as item}
           <button
             onclick={() => scrollTo(item.href)}
-            class="relative text-sm font-medium tracking-wide text-charcoal/80 hover:text-forest transition-colors duration-300 group cursor-pointer"
+            aria-current={activeSection === item.href ? 'true' : undefined}
+            class="relative text-sm font-medium tracking-wide transition-colors duration-300 group cursor-pointer {activeSection === item.href
+              ? 'text-forest font-semibold'
+              : 'text-charcoal/70 hover:text-forest'}"
           >
             {item.label}
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-terra transition-all duration-300 group-hover:w-full"></span>
+            <span
+              class="absolute -bottom-1 left-0 h-0.5 bg-terra transition-all duration-300 {activeSection === item.href
+                ? 'w-full'
+                : 'w-0 group-hover:w-full'}"
+            ></span>
           </button>
         {/each}
       </div>
@@ -46,6 +100,7 @@
       <div class="hidden lg:block">
         <a
           href="#booking"
+          onclick={() => scrollTo('#booking')}
           class="inline-flex items-center px-6 py-2.5 bg-forest text-white text-sm font-semibold rounded-full hover:bg-forest-light transition-all duration-300 hover:shadow-lg hover:shadow-forest/20"
         >
           Reserva
@@ -54,9 +109,12 @@
 
       <!-- Mobile Toggle -->
       <button
+        bind:this={toggleButton}
         onclick={() => (mobileOpen = !mobileOpen)}
         class="lg:hidden flex flex-col gap-1.5 p-2 cursor-pointer"
-        aria-label="Menu"
+        aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+        aria-expanded={mobileOpen}
+        aria-controls="mobile-menu"
       >
         <span class="block w-6 h-0.5 bg-forest transition-all duration-300 {mobileOpen ? 'rotate-45 translate-y-2' : ''}"></span>
         <span class="block w-6 h-0.5 bg-forest transition-all duration-300 {mobileOpen ? 'opacity-0' : ''}"></span>
@@ -67,11 +125,12 @@
 
   <!-- Mobile Menu -->
   {#if mobileOpen}
-    <div class="lg:hidden bg-cream/98 backdrop-blur-lg border-t border-sage-dark animate-slide-down">
+    <div id="mobile-menu" bind:this={mobilePanel} class="lg:hidden bg-cream/98 backdrop-blur-lg border-t border-sage-dark animate-slide-down">
       <div class="px-6 py-6 space-y-4">
         {#each navItems as item}
           <button
             onclick={() => scrollTo(item.href)}
+            aria-current={activeSection === item.href ? 'true' : undefined}
             class="block w-full text-left text-base font-medium text-charcoal/80 hover:text-forest transition-colors py-2 cursor-pointer"
           >
             {item.label}
