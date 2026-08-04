@@ -11,14 +11,17 @@
   };
 </script>
 
-<section id="impact" class="bg-cream py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+<section id="impact" class="bg-espresso py-24 lg:py-32 relative overflow-hidden">
+  <div class="absolute -top-32 right-0 w-[480px] h-[480px] rounded-full bg-gold/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute -bottom-40 -left-24 w-[420px] h-[420px] rounded-full bg-forest/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative">
     <div use:reveal>
-      <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Sostenibilidad</p>
-      <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight mb-4">
+      <p class="text-gold-light font-semibold text-sm tracking-[0.2em] uppercase mb-4">Sostenibilidad</p>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-4">
         Nuestro Impacto
       </h2>
-      <p class="text-stone text-lg max-w-xl mx-auto mb-14">
+      <p class="text-white/75 text-lg max-w-xl mx-auto mb-14">
         Comprometidos con el equilibrio entre el viajero y la tierra.
       </p>
     </div>
@@ -26,18 +29,18 @@
     <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
       {#each impactStats as stat, i}
         <div
-          class="bg-parchment rounded-3xl p-10 lg:p-12 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 group cursor-default"
+          class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-[1.5rem] p-10 lg:p-12 hover:bg-white/10 hover:-translate-y-1 transition-all duration-500 group cursor-default"
           use:reveal={{ delay: 150 + i * 100 }}
         >
-          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-terra/10 flex items-center justify-center group-hover:bg-terra/20 transition-colors">
-            <svg class="w-8 h-8 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/15 flex items-center justify-center group-hover:bg-gold/25 transition-colors">
+            <svg class="w-8 h-8 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={iconPaths[stat.icon]} />
             </svg>
           </div>
-          <div class="font-serif text-5xl lg:text-6xl text-forest mb-3 tracking-tight">{stat.value}</div>
-          <div class="text-stone text-sm font-medium tracking-wide uppercase">{stat.label}</div>
+          <div class="font-serif text-5xl lg:text-6xl text-gold-light mb-3 tracking-tight">{stat.value}</div>
+          <div class="text-white/80 text-sm font-medium tracking-wide uppercase">{stat.label}</div>
           {#if stat.verified}
-            <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest/10 text-forest text-[11px] font-semibold">
+            <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-light text-[11px] font-semibold">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
               </svg>

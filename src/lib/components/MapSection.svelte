@@ -68,7 +68,7 @@
         radius: 7,
         color: '#5A6B33',
         weight: 2,
-        fillColor: '#EDF1E6',
+        fillColor: '#F1E8D6',
         fillOpacity: 1,
       })
         .addTo(map)
@@ -88,13 +88,13 @@
   });
 </script>
 
-<section id="mapa" class="bg-sage py-20 lg:py-28">
+<section id="mapa" class="bg-sand py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
       <!-- Text -->
       <div class="space-y-6 self-center" use:reveal>
         <p class="text-terra font-semibold text-sm tracking-[0.2em] uppercase mb-4">Contexto geográfico</p>
-        <h2 class="font-serif text-4xl md:text-5xl lg:text-[56px] text-charcoal leading-[1.1] tracking-tight">
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.05] tracking-tight">
           El Eje Cafetero, en un vistazo
         </h2>
         <p class="text-stone text-lg leading-relaxed">
@@ -123,12 +123,12 @@
 
       <!-- Map -->
       <div
-        class="rounded-3xl overflow-hidden shadow-xl shadow-forest/10 border border-sage-dark relative"
+        class="rounded-[1.5rem] overflow-hidden shadow-xl shadow-espresso/10 border border-espresso/10 relative"
         use:reveal={{ delay: 150 }}
       >
         <div bind:this={mapEl} class="h-96 lg:h-full lg:min-h-[520px] w-full" role="application" aria-label="Mapa interactivo del Eje Cafetero"></div>
         {#if !mapReady}
-          <div class="absolute inset-0 flex items-center justify-center bg-sage">
+          <div class="absolute inset-0 flex items-center justify-center bg-sand">
             <span class="text-stone text-sm animate-pulse">Cargando mapa…</span>
           </div>
         {/if}
@@ -187,7 +187,7 @@
   }
 
   :global(.leaflet-popup-content) {
-    font-family: var(--font-sans, Inter, sans-serif);
+    font-family: var(--font-sans, Manrope, system-ui, sans-serif);
     font-size: 13px;
     line-height: 1.4;
   }
