@@ -20,7 +20,7 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <!-- Cabecera: café + identidad PCC -->
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-      <div class="relative" use:reveal>
+      <div class="relative" use:reveal={{ scale: 1.1, y: 0 }}>
         <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
           <img
             src={photos.coffee.src}
@@ -50,7 +50,7 @@
             veredas de Guática y sus vecinos.
           </p>
         </div>
-        <div class="space-y-4">
+        <div class="space-y-4" use:reveal={{ stagger: 0.08 }}>
           {#each cultureFeatures as feature}
             <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
               <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
@@ -80,7 +80,7 @@
     <!-- Gastronomía -->
     <div class="mt-24 lg:mt-32">
       <div class="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
-        <div class="lg:col-span-2 relative" use:reveal>
+        <div class="lg:col-span-2 relative" use:reveal={{ scale: 1.1, y: 0 }}>
           <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
             <img
               src={photos.bandeja.src}
@@ -101,7 +101,7 @@
             La mesa del occidente de Risaralda es herencia de la colonización antioqueña:
             recetas de fogón, maíz y queso que acompañan la cosecha durante todo el año.
           </p>
-          <div class="mt-8 space-y-4">
+          <div class="mt-8 space-y-4" use:reveal={{ stagger: 0.08 }}>
             {#each gastronomyFeatures as feature}
               <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
                 <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
@@ -132,7 +132,7 @@
             Tiple, bandola y guabina: las cuerdas que acompañan las fiestas patronales y los
             encuentros de arriería del PCC.
           </p>
-          <div class="mt-8 space-y-4">
+          <div class="mt-8 space-y-4" use:reveal={{ stagger: 0.08 }}>
             {#each musicFeatures as feature}
               <div class="flex gap-4 items-start p-4 bg-white/70 rounded-2xl border border-espresso/15 group hover:bg-white hover:border-gold/40 transition-colors">
                 <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
@@ -148,7 +148,7 @@
             {/each}
           </div>
         </div>
-        <div class="lg:col-span-2 relative order-1 lg:order-2" use:reveal={{ delay: 150 }}>
+        <div class="lg:col-span-2 relative order-1 lg:order-2" use:reveal={{ delay: 150, scale: 1.1, y: 0 }}>
           <div class="rounded-[1.5rem] overflow-hidden aspect-[4/5] border border-espresso/15 shadow-xl shadow-espresso/10">
             <img
               src={photos.tiple.src}

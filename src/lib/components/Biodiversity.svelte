@@ -67,7 +67,7 @@
       </div>
 
       <!-- Uniform Image Grid -->
-      <div class="grid grid-cols-3 gap-4" use:reveal={{ delay: 200 }}>
+      <div class="grid grid-cols-3 gap-4" use:reveal={{ stagger: 0.12 }}>
         <div class="rounded-[1.5rem] overflow-hidden aspect-[3/4] border border-espresso/15 shadow-lg shadow-espresso/10">
           <img
             src={photos.colibri.src}

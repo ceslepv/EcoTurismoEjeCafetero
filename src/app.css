@@ -141,16 +141,13 @@ p {
   animation: slideDown 0.4s ease-out forwards;
 }
 
-/* Intersection Observer utility */
+/* Reveal controlado por GSAP (la clase solo oculta antes de la animación) */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
